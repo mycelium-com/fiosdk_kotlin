@@ -7,7 +7,7 @@ android {
         targetCompatibility JavaVersion.VERSION_1_8
     }
 
-    compileSdkVersion 28
+    compileSdk 28
     defaultConfig {
         applicationId "fiofoundation.io.fiokotlinsdktestapp"
         minSdkVersion 19
