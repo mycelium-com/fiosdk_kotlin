@@ -2,7 +2,7 @@ package fiofoundation.io.fiosdk.formatters
 
 import com.google.common.base.CharMatcher
 import com.google.common.base.Strings
-import org.bitcoinj.core.Sha256Hash
+import org.bitcoinj.base.Sha256Hash
 import org.bouncycastle.util.encoders.Base64
 import org.bouncycastle.util.encoders.Hex
 

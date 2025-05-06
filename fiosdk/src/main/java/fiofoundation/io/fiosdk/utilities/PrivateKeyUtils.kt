@@ -2,8 +2,8 @@ package fiofoundation.io.fiosdk.utilities
 
 import fiofoundation.io.fiosdk.formatters.FIOFormatter
 import fiofoundation.io.fiosdk.models.PEMProcessor
-import org.bitcoinj.core.Base58
-import org.bitcoinj.core.Sha256Hash
+import org.bitcoinj.base.Base58
+import org.bitcoinj.base.Sha256Hash
 
 import org.bitcoinj.crypto.ChildNumber
 import org.bitcoinj.crypto.MnemonicCode

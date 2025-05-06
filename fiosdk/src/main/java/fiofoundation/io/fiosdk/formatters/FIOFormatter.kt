@@ -2,21 +2,17 @@ package fiofoundation.io.fiosdk.formatters
 
 import com.google.common.base.Preconditions.checkArgument
 import com.google.common.primitives.Bytes
-
-import java.io.CharArrayReader
-import java.math.BigInteger
-import java.util.Arrays
-
-import fiofoundation.io.fiosdk.models.PEMProcessor
 import fiofoundation.io.fiosdk.enums.AlgorithmEmployed
+import fiofoundation.io.fiosdk.errors.Base58ManipulationError
 import fiofoundation.io.fiosdk.errors.DerToPemConversionError
 import fiofoundation.io.fiosdk.errors.ErrorConstants
 import fiofoundation.io.fiosdk.errors.LowSVerificationError
 import fiofoundation.io.fiosdk.errors.formatters.FIOFormatterError
 import fiofoundation.io.fiosdk.errors.formatters.FIOFormatterSignatureIsNotCanonicalError
-import fiofoundation.io.fiosdk.errors.Base58ManipulationError
-import org.bitcoinj.core.Base58
-import org.bitcoinj.core.Sha256Hash
+import fiofoundation.io.fiosdk.models.PEMProcessor
+import org.bitcoinj.base.Base58
+import org.bitcoinj.base.Sha256Hash
+import org.bitcoinj.base.internal.ByteUtils
 import org.bouncycastle.asn1.ASN1InputStream
 import org.bouncycastle.asn1.ASN1Integer
 import org.bouncycastle.asn1.DLSequence
@@ -34,6 +30,9 @@ import org.bouncycastle.util.encoders.Base64
 import org.bouncycastle.util.encoders.Hex
 import org.bouncycastle.util.io.pem.PemObject
 import org.bouncycastle.util.io.pem.PemReader
+import java.io.CharArrayReader
+import java.math.BigInteger
+import java.util.Arrays
 
 class FIOFormatter {
 
@@ -317,7 +316,7 @@ class FIOFormatter {
                     recoverId += VALUE_TO_ADD_TO_SIGNATURE_HEADER
                     val headerByte = (recoverId).toByte()
 
-                    val decodedSignature = Bytes.concat(byteArrayOf(headerByte), org.bitcoinj.core.Utils.bigIntegerToBytes(r, EXPECTED_R_OR_S_LENGTH), org.bitcoinj.core.Utils.bigIntegerToBytes(s, EXPECTED_R_OR_S_LENGTH))
+                    val decodedSignature = Bytes.concat(byteArrayOf(headerByte), ByteUtils.bigIntegerToBytes(r, EXPECTED_R_OR_S_LENGTH), ByteUtils.bigIntegerToBytes(s, EXPECTED_R_OR_S_LENGTH))
                     if ((algorithmEmployed == AlgorithmEmployed.SECP256K1 && !isCanonical(decodedSignature))) {
                         throw IllegalArgumentException(ErrorConstants.NON_CANONICAL_SIGNATURE)
                     }
@@ -376,7 +375,7 @@ class FIOFormatter {
                 recoverId += VALUE_TO_ADD_TO_SIGNATURE_HEADER
                 val headerByte = recoverId.toByte()
 
-                val decodedSignature = Bytes.concat(byteArrayOf(headerByte), org.bitcoinj.core.Utils.bigIntegerToBytes(r, EXPECTED_R_OR_S_LENGTH), org.bitcoinj.core.Utils.bigIntegerToBytes(s, EXPECTED_R_OR_S_LENGTH))
+                val decodedSignature = Bytes.concat(byteArrayOf(headerByte), ByteUtils.bigIntegerToBytes(r, EXPECTED_R_OR_S_LENGTH), ByteUtils.bigIntegerToBytes(s, EXPECTED_R_OR_S_LENGTH))
                 if (algorithmEmployed == AlgorithmEmployed.SECP256K1 && !isCanonical(decodedSignature))
                 {
                     throw FIOFormatterSignatureIsNotCanonicalError(ErrorConstants.NON_CANONICAL_SIGNATURE)
