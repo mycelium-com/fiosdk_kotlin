@@ -24,6 +24,9 @@ add_library( # Sets the name of the library.
 
 target_include_directories(abieos-lib PRIVATE rapidjson/include date/include)
 
+# Ensure the shared object is compatible with devices that enforce 16 KB pages.
+set_target_properties(abieos-lib PROPERTIES LINK_FLAGS "-Wl,-z,max-page-size=16384 -Wl,-z,common-page-size=4096")
+
 # Searches for a specified prebuilt library and stores the path as a
 # variable. Because CMake includes system libraries in the search path by
 # default, you only need to specify the name of the public NDK library
