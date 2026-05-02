@@ -23,8 +23,8 @@ class NewFundsRequestAction(
         val auth = Authorization(actorPublicKey, "active")
         var requestData =
             NewFundsRequestData(
-                payerfioAddress.toLowerCase(),
-                payeefioAddress.toLowerCase(),
+                payerfioAddress.lowercase(),
+                payeefioAddress.lowercase(),
                 content,
                 maxFee,
                 auth.actor,

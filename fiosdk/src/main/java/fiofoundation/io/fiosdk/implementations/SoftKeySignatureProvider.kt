@@ -95,7 +95,7 @@ class SoftKeySignatureProvider: ISignatureProvider
         {
             message = Hex.decode(FIOFormatter.prepareSerializedTransactionForSigning(
                 serializedTransaction!!,
-                fioTransactionSignatureRequest.chainId!!).toUpperCase())
+                fioTransactionSignatureRequest.chainId!!).uppercase())
 
             hashedMessage = Sha256Hash.hash(message)
         }

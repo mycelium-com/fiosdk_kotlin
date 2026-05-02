@@ -154,24 +154,24 @@ class FIOFormatter {
 
                 fioFormattedPublicKey = Hex.toHexString(pemObject!!.content)
 
-                if (fioFormattedPublicKey.toUpperCase().contains(PATTERN_STRING_PEM_PREFIX_PUBLIC_KEY_SECP256R1_UNCOMPRESSED.toUpperCase()))
+                if (fioFormattedPublicKey.uppercase().contains(PATTERN_STRING_PEM_PREFIX_PUBLIC_KEY_SECP256R1_UNCOMPRESSED.uppercase()))
                 {
-                    fioFormattedPublicKey = fioFormattedPublicKey.toUpperCase().replace(PATTERN_STRING_PEM_PREFIX_PUBLIC_KEY_SECP256R1_UNCOMPRESSED.toUpperCase(),"")
+                    fioFormattedPublicKey = fioFormattedPublicKey.uppercase().replace(PATTERN_STRING_PEM_PREFIX_PUBLIC_KEY_SECP256R1_UNCOMPRESSED.uppercase(),"")
                     algorithmEmployed = AlgorithmEmployed.SECP256R1
                 }
-                else if (fioFormattedPublicKey.toUpperCase().contains(PATTERN_STRING_PEM_PREFIX_PUBLIC_KEY_SECP256R1_COMPRESSED.toUpperCase()))
+                else if (fioFormattedPublicKey.uppercase().contains(PATTERN_STRING_PEM_PREFIX_PUBLIC_KEY_SECP256R1_COMPRESSED.uppercase()))
                 {
-                    fioFormattedPublicKey = fioFormattedPublicKey.toUpperCase().replace(PATTERN_STRING_PEM_PREFIX_PUBLIC_KEY_SECP256R1_COMPRESSED.toUpperCase(),"")
+                    fioFormattedPublicKey = fioFormattedPublicKey.uppercase().replace(PATTERN_STRING_PEM_PREFIX_PUBLIC_KEY_SECP256R1_COMPRESSED.uppercase(),"")
                     algorithmEmployed = AlgorithmEmployed.SECP256R1
                 }
-                else if (fioFormattedPublicKey.toUpperCase().contains(PATTERN_STRING_PEM_PREFIX_PUBLIC_KEY_SECP256K1_UNCOMPRESSED.toUpperCase()))
+                else if (fioFormattedPublicKey.uppercase().contains(PATTERN_STRING_PEM_PREFIX_PUBLIC_KEY_SECP256K1_UNCOMPRESSED.uppercase()))
                 {
-                    fioFormattedPublicKey = fioFormattedPublicKey.toUpperCase().replace(PATTERN_STRING_PEM_PREFIX_PUBLIC_KEY_SECP256K1_UNCOMPRESSED.toUpperCase(),"")
+                    fioFormattedPublicKey = fioFormattedPublicKey.uppercase().replace(PATTERN_STRING_PEM_PREFIX_PUBLIC_KEY_SECP256K1_UNCOMPRESSED.uppercase(),"")
                     algorithmEmployed = AlgorithmEmployed.SECP256K1
                 }
-                else if (fioFormattedPublicKey.toUpperCase().contains(PATTERN_STRING_PEM_PREFIX_PUBLIC_KEY_SECP256K1_COMPRESSED.toUpperCase()))
+                else if (fioFormattedPublicKey.uppercase().contains(PATTERN_STRING_PEM_PREFIX_PUBLIC_KEY_SECP256K1_COMPRESSED.uppercase()))
                 {
-                    fioFormattedPublicKey = fioFormattedPublicKey.toUpperCase().replace(PATTERN_STRING_PEM_PREFIX_PUBLIC_KEY_SECP256K1_COMPRESSED.toUpperCase(),"")
+                    fioFormattedPublicKey = fioFormattedPublicKey.uppercase().replace(PATTERN_STRING_PEM_PREFIX_PUBLIC_KEY_SECP256K1_COMPRESSED.uppercase(),"")
                     algorithmEmployed = AlgorithmEmployed.SECP256K1
                 }
                 else
@@ -215,19 +215,19 @@ class FIOFormatter {
             val algorithmEmployed:AlgorithmEmployed
             val keyPrefix:String
 
-            if (pemFormattedPublickKey.toUpperCase().contains(PATTERN_STRING_FIO_PREFIX_PUB_R1.toUpperCase()))
+            if (pemFormattedPublickKey.uppercase().contains(PATTERN_STRING_FIO_PREFIX_PUB_R1.uppercase()))
             {
                 algorithmEmployed = AlgorithmEmployed.SECP256R1
                 keyPrefix = PATTERN_STRING_FIO_PREFIX_PUB_R1
                 pemFormattedPublickKey = pemFormattedPublickKey.replace(PATTERN_STRING_FIO_PREFIX_PUB_R1, "")
             }
-            else if (pemFormattedPublickKey.toUpperCase().contains(PATTERN_STRING_FIO_PREFIX_PUB_K1.toUpperCase()))
+            else if (pemFormattedPublickKey.uppercase().contains(PATTERN_STRING_FIO_PREFIX_PUB_K1.uppercase()))
             {
                 algorithmEmployed = AlgorithmEmployed.SECP256K1
                 keyPrefix = PATTERN_STRING_FIO_PREFIX_PUB_K1
                 pemFormattedPublickKey = pemFormattedPublickKey.replace(PATTERN_STRING_FIO_PREFIX_PUB_K1, "")
             }
-            else if (pemFormattedPublickKey.toUpperCase().contains(PATTERN_STRING_FIO_PREFIX_EOS.toUpperCase()))
+            else if (pemFormattedPublickKey.uppercase().contains(PATTERN_STRING_FIO_PREFIX_EOS.uppercase()))
             {
                 algorithmEmployed = AlgorithmEmployed.SECP256K1
                 keyPrefix = PATTERN_STRING_FIO_PREFIX_EOS
@@ -485,7 +485,7 @@ class FIOFormatter {
             var pemFormattedPrivateKey = privateKeyEOS
             val algorithmEmployed:AlgorithmEmployed
 
-            if (pemFormattedPrivateKey.toUpperCase().contains(PATTERN_STRING_FIO_PREFIX_PVT_R1.toUpperCase()))
+            if (pemFormattedPrivateKey.uppercase().contains(PATTERN_STRING_FIO_PREFIX_PVT_R1.uppercase()))
             {
                 algorithmEmployed = AlgorithmEmployed.SECP256R1
 

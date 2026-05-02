@@ -1904,7 +1904,7 @@ class FIOSDK(private var privateKey: String, var publicKey: String,var technolog
     {
         try
         {
-            val request = GetPublicAddressRequest(fioAddress.toLowerCase(),chainCode,tokenCode)
+            val request = GetPublicAddressRequest(fioAddress.lowercase(),chainCode,tokenCode)
 
             return this.networkProvider.getPublicAddress(request)
         }
@@ -1931,7 +1931,7 @@ class FIOSDK(private var privateKey: String, var publicKey: String,var technolog
     {
         try
         {
-            val request = FIONameAvailabilityCheckRequest(fioName.toLowerCase())
+            val request = FIONameAvailabilityCheckRequest(fioName.lowercase())
 
             return this.networkProvider.isFIONameAvailable(request)
         }
@@ -1963,7 +1963,7 @@ class FIOSDK(private var privateKey: String, var publicKey: String,var technolog
                 throw FIOError("Invalid FIO Address")
 
             val request:GetFeeRequest = if(fioAddress!="" && fioAddress.isFioAddress())
-                GetFeeRequest(endPointName.endpoint,fioAddress.toLowerCase())
+                GetFeeRequest(endPointName.endpoint,fioAddress.lowercase())
             else
                 GetFeeRequest(endPointName.endpoint,"")
 
@@ -2025,7 +2025,7 @@ class FIOSDK(private var privateKey: String, var publicKey: String,var technolog
         try
         {
             if(payeeFioAddress.isFioAddress()) {
-                val request = GetFeeRequest(FIOApiEndPoints.new_funds_request, payeeFioAddress.toLowerCase())
+                val request = GetFeeRequest(FIOApiEndPoints.new_funds_request, payeeFioAddress.lowercase())
 
                 return this.networkProvider.getFee(request)
             }
@@ -2055,7 +2055,7 @@ class FIOSDK(private var privateKey: String, var publicKey: String,var technolog
         try
         {
             if(payeeFioAddress.isFioAddress()) {
-                val request = GetFeeRequest(FIOApiEndPoints.new_funds_request, payeeFioAddress.toLowerCase())
+                val request = GetFeeRequest(FIOApiEndPoints.new_funds_request, payeeFioAddress.lowercase())
 
                 return this.networkProvider.getFee(request)
             }
@@ -2085,7 +2085,7 @@ class FIOSDK(private var privateKey: String, var publicKey: String,var technolog
         try
         {
             if(payerFioAddress.isFioAddress()) {
-                val request = GetFeeRequest(FIOApiEndPoints.reject_funds_request, payerFioAddress.toLowerCase())
+                val request = GetFeeRequest(FIOApiEndPoints.reject_funds_request, payerFioAddress.lowercase())
 
                 return this.networkProvider.getFee(request)
             }
@@ -2116,7 +2116,7 @@ class FIOSDK(private var privateKey: String, var publicKey: String,var technolog
         try
         {
             if(fioAddress.isFioAddress()) {
-                val request = GetFeeRequest(FIOApiEndPoints.add_public_address, fioAddress.toLowerCase())
+                val request = GetFeeRequest(FIOApiEndPoints.add_public_address, fioAddress.lowercase())
 
                 return this.networkProvider.getFee(request)
             }
@@ -2177,7 +2177,7 @@ class FIOSDK(private var privateKey: String, var publicKey: String,var technolog
         try
         {
             if(payerFioAddress.isFioAddress()) {
-                val request = GetFeeRequest(FIOApiEndPoints.record_obt_data, payerFioAddress.toLowerCase())
+                val request = GetFeeRequest(FIOApiEndPoints.record_obt_data, payerFioAddress.lowercase())
 
                 return this.networkProvider.getFee(request)
             }

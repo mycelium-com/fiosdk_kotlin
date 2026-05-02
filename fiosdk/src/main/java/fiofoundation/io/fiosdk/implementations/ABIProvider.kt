@@ -54,8 +54,8 @@ class ABIProvider(private val fioNetworkProvider:IFIONetworkProvider,private val
 
             val abiByteFormatter = ByteFormatter.createFromBase64(abi)
 
-            val calculatedHash = abiByteFormatter.sha256().toHex().toLowerCase()
-            val verificationHash = getRawAbiResponse.abiHash.toLowerCase()
+            val calculatedHash = abiByteFormatter.sha256().toHex().lowercase()
+            val verificationHash = getRawAbiResponse.abiHash.lowercase()
 
             if (calculatedHash != verificationHash) {
                 throw GetAbiError(ErrorConstants.CALCULATED_HASH_NOT_EQUAL_RETURNED)

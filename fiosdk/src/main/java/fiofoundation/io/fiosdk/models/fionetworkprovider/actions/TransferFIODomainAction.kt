@@ -20,7 +20,7 @@ class TransferFIODomainAction(fioDomain: String,newOwnerFioPublicKey: String, ma
         val auth = Authorization(actorPublicKey, "active")
         var requestData =
             TransferFIODomainRequestData(
-                fioDomain.toLowerCase(),
+                fioDomain.lowercase(),
                 newOwnerFioPublicKey,
                 maxFee,
                 auth.actor,

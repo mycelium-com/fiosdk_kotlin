@@ -132,7 +132,7 @@ class AbiFIOSerializationProvider: ISerializationProvider {
 
             serializationObject.json = json
             serialize(serializationObject)
-            return serializationObject.hex.toLowerCase()
+            return serializationObject.hex.lowercase()
         }
         catch (serializationProviderError:SerializationProviderError)
         {
@@ -149,7 +149,7 @@ class AbiFIOSerializationProvider: ISerializationProvider {
 
             serializationObject.json = json
             serialize(serializationObject)
-            return serializationObject.hex.toLowerCase()
+            return serializationObject.hex.lowercase()
         }
         catch (serializationProviderError:SerializationProviderError)
         {
